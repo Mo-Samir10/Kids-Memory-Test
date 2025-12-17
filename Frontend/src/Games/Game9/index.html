@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Where Did It Go? - Kids Memory</title>
+  </head>
+  <body>
+    
+    <button class="exit-btn" onclick="goToMenu()">❌ Exit</button>
+
+    <h1>🤔 Where Did It Go?</h1>
+
+    <div id="stats">
+      <div>🕹️ Round: <span id="games">0</span>/10</div>
+      <div>✅ Correct: <span id="correct">0</span></div>
+      <div>❌ Wrong: <span id="wrong">0</span></div>
+    </div>
+
+    <div id="difficulty">
+      Select Difficulty:
+      <select id="level">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+
+    <div id="instructions">
+      <p>📌 Remember all the shapes, then try to find the hidden one.</p>
+      <button id="start">Start Game ▶️</button>
+    </div>
+
+    <div id="game"></div>
+    <div id="message"></div>
+
+    <button id="next">Next Round 🔁</button>
+
+    <div id="resultsModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <h2 id="modal-title">🎉 Game Complete!</h2>
+        <p class="modal-score">0/100</p>
+        <div class="modal-stats">
+          <div>Total Rounds: 10</div>
+          <div>Correct: <strong class="modal-correct">0</strong></div>
+          <div>Wrong: <strong class="modal-wrong">0</strong></div>
+        </div>
+        
+        <p style="color:green; font-weight:bold; margin-top:15px;">✅ Saved to Dashboard</p>
+
+        <div class="modal-actions">
+           <button class="modal-action-btn" onclick="location.reload()">Play Again</button>
+           <button class="modal-action-btn" style="background:#555" onclick="goToMenu()">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../../assets/js/SessionManager.js"></script>
+    <script defer src="script.js"></script>
+  </body>
+</html>

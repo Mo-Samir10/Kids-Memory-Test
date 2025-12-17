@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Delius&family=Fredoka+One&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    
+    <link rel="shortcut icon" href="images/logo2-removebg-preview.png" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+    <title>Memory Wizards | Home</title>
+  </head>
+  <body>
+    
+    <header id="main-header">
+      <div class="logo-container">
+          <img src="images/logo2-removebg-preview.png" alt="MW Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <span class="logo-text" style="display:none; color: #7c5cff; font-weight:bold; font-size:1.5rem;">MemoryQuest</span>
+      </div>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#Instructions">Instructions</a></li>
+          <li><a href="#games">Games</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+          <a href="../Login/index.html" class="btn-login">Log In / Sign Up</a>
+          <div class="menu-toggle" id="menu-toggle">☰</div>
+      </div>
+    </header>
+
+    <section class="section home" id="home">
+      <div class="content-box">
+        <h1>Welcome to Memory Wizards Website</h1>
+        <p>Where your kid will test their memory.</p>
+        <p>This is the first step for a <span class="highlight">BRILLIANT</span> future.</p>
+        <a href="#games" class="btn-cta">Explore Games</a>
+      </div>
+    </section>
+
+    <section class="section about hidden" id="about">
+  <div class="content-box glass">
+    <h1>Who are we?</h1>
+    <p>
+      We are a <span class="highlight">team of developers</span> solving learning difficulties 
+      through technology.
+    </p>
+    <p>
+      We use <span class="highlight">interactive games</span> and a 
+      <span class="highlight">Machine Learning model</span> to detect and improve 
+      kids' memory patterns.
+    </p>
+  </div>
+</section>
+
+<section class="section Instructions hidden" id="Instructions">
+  <div class="content-box glass">
+    <h1>How it Works</h1>
+    <p>
+        The website works with the idea of <span class="highlight">Sessions</span>.
+        <br>
+        Kids play games to measure their progress over time.
+    </p>
+    <div class="steps">
+        <p>1. <span class="highlight">Start Session</span> (Green Button)</p>
+        <p>2. Play Games</p>
+        <p>3. <span class="highlight">End Session</span> (Red Button)</p>
+    </div>
+  </div>
+</section>
+
+    <section class="section games hidden" id="games">
+      <div class="sec--header">
+        <h1>Our Games</h1>
+        <nav class="category--nav">
+          <button class="btn nav-btn active" data-filter="All">All</button>
+          <button class="btn nav-btn" data-filter="Working">Working</button>
+          <button class="btn nav-btn" data-filter="Episodic">Episodic</button>
+          <button class="btn nav-btn" data-filter="Auditory">Auditory</button>
+          <button class="btn nav-btn" data-filter="Visual">Visual</button>
+        </nav>
+      </div>
+
+      <div class="games--container">
+        <div class="game-card Working">
+          <div class="badge">Working</div>
+          <h2>1. Simon Says</h2>
+          <p>Remember the order of a sequence of colors.</p>
+        </div>
+        <div class="game-card Working">
+          <div class="badge">Working</div>
+          <h2>2. Number Sequence</h2>
+          <p>Remember different sequences of numbers and recall them correctly.</p>
+        </div>
+        <div class="game-card Working">
+          <div class="badge">Working</div>
+          <h2>3. Memory Cards</h2>
+          <p>Flip cards to find matching pairs based on their location.</p>
+        </div>
+
+        <div class="game-card Episodic">
+          <div class="badge">Episodic</div>
+          <h2>4. Story Chain</h2>
+          <p>Read a story and answer tricky questions about the details.</p>
+        </div>
+        <div class="game-card Episodic">
+          <div class="badge">Episodic</div>
+          <h2>5. History Telling</h2>
+          <p>Arrange images in the chronological order of the story.</p>
+        </div>
+        <div class="game-card Episodic">
+          <div class="badge">Episodic</div>
+          <h2>6. Memory Timeline</h2>
+          <p>Recall the previous story events after a delay.</p>
+        </div>
+
+        <div class="game-card Visual">
+          <div class="badge">Visual</div>
+          <h2>7. Tray Recognition</h2>
+          <p>Memorize items on a tray and identify what disappeared.</p>
+        </div>
+        <div class="game-card Visual">
+          <div class="badge">Visual</div>
+          <h2>8. Tricky Cards</h2>
+          <p>Spot the slight differences in shapes and items.</p>
+        </div>
+        <div class="game-card Visual">
+          <div class="badge">Visual</div>
+          <h2>9. Visual Tracking</h2>
+          <p>Track specific colored shapes moving across the screen.</p>
+        </div>
+
+        <div class="game-card Auditory">
+          <div class="badge">Auditory</div>
+          <h2>10. Listen & Recall</h2>
+          <p>Listen to a spoken story and answer questions.</p>
+        </div>
+        <div class="game-card Auditory">
+          <div class="badge">Auditory</div>
+          <h2>11. Instruments</h2>
+          <p>Identify which musical instrument played the sound.</p>
+        </div>
+        <div class="game-card Auditory">
+          <div class="badge">Auditory</div>
+          <h2>12. Animal Sounds</h2>
+          <p>Recognize animals based on their unique sounds.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Memory Wizards. Built for specialized cognitive assessment.</p>
+    </footer>
+  </body>
+</html>
