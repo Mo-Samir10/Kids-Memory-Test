@@ -63,61 +63,212 @@ Kids Memory Test provides:
 ### Frontend
 
 * HTML5
+
 * CSS3
-* JavaScript
 
-### Backend (Planned / Optional)
+* Vanilla JavaScript
 
-* .NET Core Web API (N-tier Architecture)
-* EF Core 
+### Backend
+
+* ASP.NET Core 9 Web API
+
+* Clean Architecture (N - Tier Architecture)
+
+* Entity Framework Core (ORM)
+
+* JWT Authentication
+
+* BCrypt Password Hashing
 
 ### Database
 
-* SQL Server
+* SQL Server 
+
+* Stored Procedures (for session, score, and game management)
 
 ### Machine Learning
 
-* numpy
-* pandas
-* scikit-learn
+* Python
 
-### Tools
+* Flask (ML Service API)
+
+* NumPy, Pandas, Scikit-learn
+
+### Tools & Platforms
 
 * Git & GitHub
+
+* Swagger UI
+
 * Postman
-* Swagger
+
+* Visual Studio 2022 (Backend)
+
+* VS Code (Frontend & ML)
 
 ---
 
 ## 🧱 System Architecture
 
-The system follows a modular architecture:
+The project follows a **Logically Layered Clean Architecture** implemented inside a single **ASP.NET Core 9 Web API** project. This approach provides enterprise-level structure while keeping the project manageable.
 
-* Frontend for user interaction
-* Database for storing results
-* Backend for logic and APIs
+### 🔹 Architecture Layers
+- **Presentation Layer (Controllers)**  
+  Handles HTTP requests from the Frontend and returns responses.
 
-> Detailed diagrams can be found in the `Database/Schema.png` file.
+- **Application Layer (Services / DTOs)**  
+  Contains business logic such as authentication, session handling, JWT generation, and ML communication.
+
+- **Domain Layer (Models)**  
+  Represents core entities mapped to database tables (e.g., `User`, `GameSession`).
+
+- **Infrastructure Layer (Data Access)**  
+  Manages database connectivity using Entity Framework Core and SQL Server.
+
+> EF Core scaffolding was used to generate models directly from existing SQL tables.
+
+---
+
+## 🔐 Backend Architecture & Security
+
+### Authentication & Authorization
+
+* DTOs (LoginDto, RegisterDto) used for secure data transfer
+
+* Passwords hashed using BCrypt (never stored as plain text)
+
+* JWT Tokens generated upon login to secure API endpoints
+
+* API Exposure
+
+* Swagger UI enabled for testing and documentation
+
+* Authentication endpoints:
+
+   * POST /register
+
+   * POST /login
+
+### CORS Configuration
+
+* Enabled CORS to allow Frontend (port 5500) to communicate with Backend (port 7101)
+
+---
+
+## 🤖 Machine Learning Integration
+
+* ML model hosted using Python Flask API
+
+* Backend communicates with ML service via HTTP
+
+* Workflow:
+
+   1. Child completes a session
+
+   2. Backend retrieves session scores from SQL Server
+
+   3. Data sent to Flask ML service as JSON
+
+   4. ML model predicts the percentage of enhancement on this plan
+
+   5. Recommendation stored in database and sent to Frontend
+
+---
+
+## 🔗 Integration Strategy (System Handshake)
+
+### Frontend ↔ Backend
+
+* Protocol: REST over HTTP
+
+* Security: JWT Tokens
+
+* Token stored in `localStorage` and attached to every request
+
+### Backend ↔ ML Service
+
+* Protocol: HTTP (Server-to-Server)
+
+* Backend uses `HttpClient` to communicate with Flask API
+
+* ML responses persisted and reflected in UI
 
 ---
 
 ## ⚙️ Installation & Setup
 
-1. Clone the repository:
+Follow these steps to run the full system correctly (Database → Backend → ML Service → Frontend).
 
-   ```bash
-   git clone https://github.com/YourUsername/Kids-Memory-Test.git
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/YourUsername/Kids-Memory-Test.git
+```
+
+```bash
+cd Kids-Memory-Test
+```
+
+---
+
+### 2️⃣ Database Setup 
+
+1. Open **SQL Server Management Studio (SSMS)**, and execute the SQL script:
+   ```
+   Database/SQLQuery1.sql
    ```
 
-2. Navigate to the project directory:
+This will create the required tables, stored procedures, and initial structure.
 
+---
+
+### 3️⃣ Run the Backend (.NET API)
+
+1. Open the **Backend** folder in **Visual Studio 2022**
+2. Ensure the connection string points to `KidsMemoryTestDB`
+3. Run the project (HTTPS)
+
+The backend will start on:
+```
+https://localhost:7101
+```
+
+You can verify it using **Swagger UI**:
+```
+https://localhost:7101/swagger
+```
+
+---
+
+### 4️⃣ Run the Machine Learning Service (Flask API)
+
+1. Navigate to the ML folder:
    ```bash
-   cd Kids-Memory-Test
+   cd ML
+   ```
+2. Install dependencies (first time only):
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Run the Flask application:
+   ```bash
+   python app.py
    ```
 
-3. Open the frontend:
+The ML service will start and listen for predictions from the backend.
 
-   * Open `home page/index.html` in your browser
+---
+
+### 5️⃣ Run the Frontend
+
+1. Navigate to the Frontend folder
+2. Open:
+   ```
+   home page/index.html
+   ```
+   in your browser
+
+> ⚠️ Important: The frontend depends on both the Backend and ML services running.
 
 ---
 
